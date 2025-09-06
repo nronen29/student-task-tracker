@@ -1,0 +1,44 @@
+<article [class]="getPriorityClass() + ' deadline-' + getDeadlineStatus()">
+  <div class="task-header">
+    <div class="task-info">
+      <h2>{{ task.title }}</h2>
+      <span class="category">{{ task.category }}</span>
+    </div>
+    <div class="priority-badge priority-{{ task.priority }}">
+      {{ task.priority.toUpperCase() }}
+    </div>
+  </div>
+
+  <p class="task-description">{{ task.summary }}</p>
+
+  <div class="deadline-info">
+    <time [class]="'deadline-' + getDeadlineStatus()">
+      Due: {{ task.dueDate | date : "MMM d, y" }} @if (getDaysUntilDue() >= 0) {
+      ({{ getDaysUntilDue() }} days left) } @else { ({{
+        Math.abs(getDaysUntilDue())
+      }}
+      days overdue) }
+    </time>
+  </div>
+
+  <div class="progress-section">
+    <label for="progress-{{ task.id }}">Progress: {{ task.progress }}%</label>
+    <div class="progress-container">
+      <input
+        type="range"
+        id="progress-{{ task.id }}"
+        min="0"
+        max="100"
+        [value]="task.progress"
+        (input)="onProgressChange($event)"
+        class="progress-slider"
+      />
+    </div>
+  </div>
+
+  <div class="actions">
+    <button (click)="onCompleteTask()" class="complete-btn">
+      Mark Complete
+    </button>
+  </div>
+</article>

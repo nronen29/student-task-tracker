@@ -1,5 +1,6 @@
-import { Component, Input} from '@angular/core';
+import { Component, EventEmitter, Output, Input} from '@angular/core';
 
+import { type User } from './user.model';
 
 @Component({
   selector: 'app-user',
@@ -9,13 +10,22 @@ import { Component, Input} from '@angular/core';
   styleUrl: './user.component.css'
 })
 export class UserComponent {
-  @Input() avatar!: string;
-  @Input() name!: string;
+ @Input({required: true}) user!: User;
+ @Input({required: true}) selected!: boolean;
+  @Output() select = new EventEmitter<string>();
+  // avatar = input.required<string>();
+  // name = input.required<string>();
 
   get imagePath() {
-    return 'assets/users/' + this.avatar;
+    return 'assets/users/' + this.user.avatar;
 }
 
+// imagePath = computed(() => {
+//   return 'assets/users/' + this.avatar();
+// })
+onSelectUser() {
+  this.select.emit(this.user.id);
+  //emits an event via @Output() select.
 
-onSelectUser() {}
+}
 }

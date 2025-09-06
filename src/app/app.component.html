@@ -1,19 +1,15 @@
 <app-header />
 
-
 <main>
-    <ul id="users">
-      <li>
-        <app-user [avatar]="users[0].avatar" [name]="users[0].name" />
-      </li>
-      <li>
-        <app-user [avatar]="users[1].avatar" [name]="users[1].name" />
-      </li>
-      <li>
-        <app-user [avatar]="users[2].avatar" [name]="users[2].name"/>
-      </li>
-      <li>
-        <app-user [avatar]="users[3].avatar" [name]="users[3].name"/>
-      </li>
-    </ul>
+  <ul id="users">
+    @for (user of users; track user.id){
+    <app-user [user]="user" [selected]="selectedUserId === user.id" (select)="onSelectUser($event)" />
+    }
+  </ul>
+
+  @if (selectedUser){
+  <app-tasks [userId]="selectedUser.id" [name]="selectedUser.name" />
+  } @else {
+  <p id="fallback">Please select a user.</p>
+  }
 </main>

@@ -1,0 +1,47 @@
+@if (isAddingTask){
+<app-new-task (cancel)="onCancelAddTask()" (addTask)="onAddTask($event)" />
+}
+<section id="tasks">
+  <header>
+    <h2>{{ name }}'s Assignments</h2>
+    <menu> <button (click)="onStartAddTask()">Add Task</button> </menu>
+  </header>
+
+  <div class="task-stats">
+    <div class="stat-card">
+      <span class="stat-number">{{ selectedUserTasks.length }}</span>
+      <span class="stat-label">Active</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number">{{ getHighPriorityCount() }}</span>
+      <span class="stat-label">High Priority</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number">{{ getOverdueCount() }}</span>
+      <span class="stat-label">Overdue</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-number">{{ getAverageProgress() }}%</span>
+      <span class="stat-label">Avg Progress</span>
+    </div>
+  </div>
+
+  @if (selectedUserTasks.length === 0) {
+  <div class="empty-state">
+    <p>No assignments yet</p>
+    <p>Add some tasks to get started</p>
+  </div>
+  } @else {
+  <ul>
+    @for (task of selectedUserTasks; track task.id){
+    <li>
+      <app-task
+        (completeTask)="onCompleteTask($event)"
+        (updateProgress)="onUpdateProgress($event.taskId, $event.progress)"
+        [task]="task"
+      />
+    </li>
+    }
+  </ul>
+  }
+</section>
